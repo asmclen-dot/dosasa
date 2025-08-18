@@ -3,351 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>برنامج مولدات هادي - النسخة الاحترافية</title>
+<title>هادي مولدات</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
-
-/* ================= ثيم داكن احترافي ================= */
-:root {
-    --bg-color: #121212;
-    --text-color: #e0e0e0;
-    --header-bg: #1f1f1f;
-    --row-even-bg: #1a1a1a;
-    --row-odd-bg: #1c1c1c;
-    --button-bg: #00cc99;
-    --button-hover: #00aa77;
-    --paid-color: #0a7e0a;
-    --unpaid-color: #ff4444;
-    --alert-bg: #ff5555;
-    --dashboard-bg: #222;
-    --invoice-bg: #1f1f1f;
-    --invoice-border: #00cc99;
-}
-
-/* ================= أسلوب عام ================= */
-body { font-family: 'Tajawal', sans-serif; background: var(--bg-color); color: var(--text-color); margin:0; padding:0; transition: all 0.3s ease; }
-h1,h2,h3 { text-align:center; }
-.container { max-width:1200px; margin:auto; padding:20px; }
-input, select, button { padding:10px; margin:5px 0; width:100%; border-radius:8px; border:none; transition: all 0.3s ease;}
-input:focus, select:focus { outline:2px solid var(--button-bg); }
-table { width:100%; border-collapse:collapse; margin-top:15px; }
-th, td { border:1px solid #333; padding:10px; text-align:center; }
-th { background: var(--header-bg); }
-tr:nth-child(even) { background: var(--row-even-bg); }
-tr:nth-child(odd) { background: var(--row-odd-bg); }
-button { cursor:pointer; font-weight:bold; transition: all 0.3s ease; border-radius:8px; }
-button:hover { opacity:0.85; }
-.paid { background-color: var(--paid-color); color:#fff; }
-.unpaid { background-color: var(--unpaid-color); color:#fff; }
-.filters button { width:auto; margin-right:5px; margin-top:5px; background: var(--button-bg); color:#fff; }
-.filters button:hover { background: var(--button-hover); }
-
-/* لوحة التحكم */
-.dashboard { display:flex; justify-content:space-around; margin-top:20px; flex-wrap:wrap; }
-.dashboard div { background: var(--dashboard-bg); padding:15px; border-radius:12px; width:200px; margin:5px; text-align:center; box-shadow:0 0 10px rgba(0,0,0,0.5); }
-
-/* فاتورة */
-.invoice { width:100%; padding:25px; border:3px solid var(--invoice-border); border-radius:12px; background: var(--invoice-bg); color:#fff; font-size:16px; }
-.invoice h2, .invoice h3 { text-align:center; color: var(--invoice-border); }
-.invoice p { margin:5px 0; }
-.invoice hr { border:1px solid var(--invoice-border); margin:10px 0; }
-.invoice img { width:80px; display:block; margin:auto; }
-
-/* شاشة تسجيل الدخول */
-#loginScreen { display:flex; justify-content:center; align-items:center; height:100vh; background:#1a1a1a; }
-#loginBox { background:#222; padding:30px; border-radius:12px; width:320px; box-shadow:0 0 20px rgba(0,0,0,0.5); }
-#loginBox input { width:100%; margin:10px 0; }
-
-/* نافذة التنبيه */
-#alertBox { position:fixed; top:20px; right:20px; background: var(--alert-bg); color:#fff; padding:15px 20px; border-radius:10px; display:none; z-index:9999; font-weight:bold; }
-#alertSound { display:none; }
+body{margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#1c1c1c;color:#fff;}
+header{background:#1976d2;padding:20px;text-align:center;font-size:28px;font-weight:bold;box-shadow:0 4px 8px rgba(0,0,0,0.5);}
+.container{display:flex;height:calc(100vh - 70px);}
+.sidebar{width:200px;background:#263238;padding:10px;display:flex;flex-direction:column;box-shadow:2px 0 8px rgba(0,0,0,0.6);}
+.sidebar button{margin:10px 0;padding:18px;border:none;border-radius:12px;background:#1976d2;color:#fff;font-size:18px;cursor:pointer;transition:0.3s;}
+.sidebar button:hover{background:#2196f3;}
+.main{flex:1;padding:20px;overflow-y:auto;}
+.card{background:#37474f;padding:25px;border-radius:20px;margin-bottom:20px;box-shadow:0 4px 12px rgba(0,0,0,0.7);}
+table{width:100%;border-collapse: collapse;margin-top:15px;font-size:16px;}
+th,td{border:1px solid #607d8b;padding:12px;text-align:center;font-size:16px;}
+th{background:#1976d2;color:#fff;}
+input,select,button{padding:15px;margin:5px 0;width:100%;border-radius:12px;border:none;font-size:18px;}
+button{background:#1976d2;color:#fff;cursor:pointer;}
+button:hover{background:#2196f3;}
+.hidden{display:none;}
+h2,h3{text-align:center;margin-top:0;font-size:26px;}
+.qr-section{text-align:center;margin-top:20px;}
+.stats-box{display:flex;justify-content:space-around;margin-top:20px;flex-wrap:wrap;}
+.stats-box .stat{background:#2196f3;padding:25px;border-radius:15px;flex:1;margin:5px;text-align:center;font-size:18px;min-width:120px;box-shadow:0 4px 8px rgba(0,0,0,0.5);}
+.stats-box .stat p{margin:0;font-size:16px;color:#fff;}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:#263238;}
+::-webkit-scrollbar-thumb{background:#1976d2;border-radius:5px;}
 </style>
 </head>
 <body>
 
-<!-- شاشة تسجيل الدخول -->
-<div id="loginScreen">
-    <div id="loginBox">
-        <h2>تسجيل الدخول</h2>
-        <input type="text" id="username" placeholder="اسم المستخدم">
-        <input type="password" id="password" placeholder="كلمة المرور">
-        <button onclick="login()">دخول</button>
-    </div>
+<header>هادي مولدات - Sunmi V2 SE</header>
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar hidden" id="sidebar">
+<button id="dashBtn">Dashboard</button>
+<button id="custBtn">الزبائن</button>
+<button id="planBtn">الخطط</button>
+<button id="invBtn">الفواتير</button>
+<button id="logoutBtn">تسجيل خروج</button>
 </div>
 
-<!-- واجهة البرنامج -->
-<div id="mainApp" class="container" style="display:none;">
+<!-- Main Content -->
+<div class="main">
 
-<h1>برنامج مولدات هادي - النسخة الاحترافية</h1>
-
-<h2>إضافة خط كهربائي</h2>
-<input type="text" id="lineName" placeholder="اسم الخط">
-<input type="number" id="linePrice" placeholder="سعر الخط">
-<button onclick="addLine()">إضافة الخط</button>
-
-<h2>الخطوط المضافة</h2>
-<table id="linesTable">
-    <tr><th>اسم الخط</th><th>السعر</th></tr>
-</table>
-
-<hr>
-
-<h2>إضافة شخص</h2>
-<input type="text" id="personName" placeholder="اسم الشخص">
-<input type="number" id="personAmps" placeholder="عدد الأمبير">
-<select id="personLine">
-    <option value="">اختر الخط</option>
+<!-- Login -->
+<div id="loginDiv" class="card">
+<h2>تسجيل الدخول</h2>
+<input type="text" id="username" placeholder="اسم المستخدم">
+<input type="password" id="password" placeholder="كلمة المرور">
+<select id="role">
+<option value="manager">مدير</option>
+<option value="worker">عامل</option>
+<option value="client">عميل</option>
 </select>
-<input type="number" id="personMonths" placeholder="مدة الاشتراك بالأشهر" value="1">
-<button onclick="addPerson()">إضافة شخص</button>
-
-<h2>الأشخاص والفواتير</h2>
-<div class="filters">
-    <button onclick="showAll()">الكل</button>
-    <button onclick="showUnpaid()">غير مدفوع</button>
-    <button onclick="showExpired()">انتهى الاشتراك</button>
+<button id="loginBtn">دخول</button>
 </div>
-<table id="personsTable">
-    <tr>
-      <th>الاسم</th>
-      <th>الخط</th>
-      <th>أمبير</th>
-      <th>المبلغ</th>
-      <th>مدة الاشتراك</th>
-      <th>حالة الدفع</th>
-      <th>طباعة فاتورة</th>
-      <th>تمديد الاشتراك</th>
-      <th>حذف نهائي</th>
-    </tr>
+
+<!-- Dashboard -->
+<div id="dashboard" class="card hidden">
+<h2>لوحة التحكم</h2>
+<div class="stats-box">
+<div class="stat" id="statCustomers"></div>
+<div class="stat" id="statInvoices"></div>
+<div class="stat" id="statExpenses"></div>
+<div class="stat" id="statProfit"></div>
+</div>
+</div>
+
+<!-- Customers -->
+<div id="customers" class="card hidden">
+<h3>إدارة الزبائن</h3>
+<input type="text" id="generatorName" placeholder="اسم المولد">
+<input type="text" id="customerName" placeholder="اسم الزبون">
+<input type="number" id="customerAmp" placeholder="عدد الأمبير">
+<select id="customerPlan"></select>
+<button id="addCustomerBtn">إضافة زبون</button>
+<table id="customerTable">
+<thead><tr><th>المولد</th><th>الاسم</th><th>الأمبير</th><th>الخطة</th><th>السعر</th><th>تاريخ الانتهاء</th><th>تمديد</th><th>حذف</th><th>QR</th></tr></thead>
+<tbody></tbody>
 </table>
-
-<!-- لوحة التحكم -->
-<div class="dashboard" id="dashboard"></div>
-
-<!-- زر طباعة كل الفواتير PDF -->
-<button onclick="printAllInvoices()" style="background:#ff9900; color:#fff; font-weight:bold; margin-top:10px;">طباعة جميع الفواتير PDF</button>
-
 </div>
 
-<!-- نافذة التنبيه -->
-<div id="alertBox"></div>
-<audio id="alertSound">
-  <source src="https://www.soundjay.com/button/beep-07.wav" type="audio/wav">
-</audio>
+<!-- Invoices -->
+<div id="invoices" class="card hidden">
+<h3>الفواتير</h3>
+<table id="invoiceTable">
+<thead><tr><th>المولد</th><th>الزبون</th><th>الأمبير</th><th>الخطة</th><th>السعر</th><th>طباعة</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+</div>
+</div>
 
 <script>
-// ===================== بيانات الخطوط والأشخاص =====================
-let lines = JSON.parse(localStorage.getItem('lines') || '[]');
-let persons = JSON.parse(localStorage.getItem('persons') || '[]');
-persons = persons.map(p => ({...p,startDate:new Date(p.startDate),endDate:new Date(p.endDate)}));
-let currentFilter = 'all';
+document.addEventListener('DOMContentLoaded', function(){
 
-// ===================== تسجيل الدخول =====================
-function login() {
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value.trim();
-    if(username==='admin' && password==='1234'){
-        document.getElementById('loginScreen').style.display='none';
-        document.getElementById('mainApp').style.display='block';
-        updatePersonsTable();
-    } else alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+let users=[{username:'admin',password:'1234',role:'manager'},{username:'worker',password:'1111',role:'worker'},{username:'client',password:'2222',role:'client'}];
+let customers=JSON.parse(localStorage.getItem('customers'))||[];
+let plans=[{name:'عادي',price:1000},{name:'VIP',price:2000},{name:'طارئ',price:3000}];
+let invoices=JSON.parse(localStorage.getItem('invoices'))||[];
+
+function updatePlanOptions(){
+const select=document.getElementById('customerPlan');
+select.innerHTML='';
+plans.forEach(p=>{ const opt=document.createElement('option'); opt.value=p.name; opt.textContent=p.name; select.appendChild(opt); });
 }
 
-// ===================== حفظ البيانات =====================
-function saveData(){
-    localStorage.setItem('lines',JSON.stringify(lines));
-    localStorage.setItem('persons',JSON.stringify(persons));
+document.getElementById('loginBtn').addEventListener('click', function(){
+const username=document.getElementById('username').value;
+const password=document.getElementById('password').value;
+const role=document.getElementById('role').value;
+const user=users.find(u=>u.username===username && u.password===password && u.role===role);
+if(user){postLogin(user);}else alert('بيانات غير صحيحة');
+});
+
+function postLogin(user){
+document.getElementById('loginDiv').classList.add('hidden');
+document.getElementById('sidebar').classList.remove('hidden');
+updatePlanOptions();
+updateDashboard();
+if(user.role==='client'){showSection('customers');}else{showSection('dashboard');}
 }
 
-// ===================== إضافة خط =====================
-function addLine() {
-    const name=document.getElementById('lineName').value.trim();
-    const price=parseFloat(document.getElementById('linePrice').value);
-    if(name && price){
-        lines.push({name,price});
-        updateLinesTable(); updateLineOptions(); saveData();
-        document.getElementById('lineName').value='';
-        document.getElementById('linePrice').value='';
-    } else alert('يرجى إدخال اسم الخط والسعر');
-}
-function updateLinesTable(){
-    const table=document.getElementById('linesTable'); table.innerHTML='<tr><th>اسم الخط</th><th>السعر</th></tr>';
-    lines.forEach(line=>{ const row=table.insertRow(); row.insertCell(0).innerText=line.name; row.insertCell(1).innerText=line.price+' د.ع'; });
-}
-function updateLineOptions(){
-    const select=document.getElementById('personLine'); select.innerHTML='<option value="">اختر الخط</option>';
-    lines.forEach((line,index)=>{ const option=document.createElement('option'); option.value=index; option.text=line.name; select.add(option); });
+function showSection(section){
+['dashboard','customers','plans','invoices'].forEach(s=>{
+  const el=document.getElementById(s);
+  if(el) el.classList.add('hidden');
+});
+const el=document.getElementById(section);
+if(el) el.classList.remove('hidden');
 }
 
-// ===================== إضافة شخص =====================
-function addPerson(){
-    const name=document.getElementById('personName').value.trim();
-    const amps=parseFloat(document.getElementById('personAmps').value);
-    const lineIndex=document.getElementById('personLine').value;
-    const months=parseInt(document.getElementById('personMonths').value)||1;
-    if(name && amps && lineIndex!==""){
-        const line=lines[lineIndex]; const amount=amps*line.price*months;
-        const startDate=new Date(); const endDate=new Date(); endDate.setMonth(endDate.getMonth()+months);
-        const person={name,line,amps,months,amount,paid:false,startDate,endDate};
-        persons.push(person); saveData(); updatePersonsTable();
-        document.getElementById('personName').value=''; document.getElementById('personAmps').value=''; document.getElementById('personMonths').value='1'; document.getElementById('personLine').value='';
-    } else alert('يرجى إدخال جميع البيانات');
+document.getElementById('dashBtn').addEventListener('click',()=>showSection('dashboard'));
+document.getElementById('custBtn').addEventListener('click',()=>showSection('customers'));
+document.getElementById('planBtn').addEventListener('click',()=>showSection('plans'));
+document.getElementById('invBtn').addEventListener('click',()=>showSection('invoices'));
+document.getElementById('logoutBtn').addEventListener('click',logout);
+
+document.getElementById('addCustomerBtn').addEventListener('click', addCustomer);
+
+function addCustomer(){
+const generator=document.getElementById('generatorName').value;
+const name=document.getElementById('customerName').value;
+const amp=parseInt(document.getElementById('customerAmp').value);
+const plan=document.getElementById('customerPlan').value;
+if(!name || !amp || !generator) return alert('املأ جميع الحقول');
+const planObj=plans.find(p=>p.name===plan);
+const price=amp*planObj.price;
+let endDate=new Date(); endDate.setMonth(endDate.getMonth()+1); // تمديد شهر كامل تلقائي
+const formattedDate=endDate.toISOString().split('T')[0];
+customers.push({generator,name,amp,plan,price,endDate:formattedDate});
+localStorage.setItem('customers',JSON.stringify(customers));
+addInvoice(generator,name,amp,plan,price);
+updateCustomerTable();
+updateDashboard();
+if(confirm("هل تريد طباعة فاتورة الآن؟")){printInvoice(invoices.length-1);}
 }
 
-// ===================== تحديث جدول الأشخاص =====================
-function updatePersonsTable(){
-    const table=document.getElementById('personsTable');
-    table.innerHTML='<tr><th>الاسم</th><th>الخط</th><th>أمبير</th><th>المبلغ</th><th>مدة الاشتراك</th><th>حالة الدفع</th><th>طباعة فاتورة</th><th>تمديد الاشتراك</th><th>حذف نهائي</th></tr>';
-    const now=new Date();
-    let total=0,paidSum=0,unpaidSum=0;
-    persons.forEach((person,index)=>{
-        if(currentFilter==='unpaid' && person.paid) return;
-        if(currentFilter==='expired' && person.endDate>now) return;
-        const row=table.insertRow();
-        row.insertCell(0).innerText=person.name;
-        row.insertCell(1).innerText=person.line.name;
-        row.insertCell(2).innerText=person.amps;
-        row.insertCell(3).innerText=person.amount+' د.ع';
-        row.insertCell(4).innerText=`${person.startDate.toLocaleDateString()} - ${person.endDate.toLocaleDateString()} (${person.months} شهر)`;
-        const statusCell=row.insertCell(5);
-        statusCell.innerText=person.paid?'مدفوع':'غير مدفوع';
-        statusCell.className=person.paid?'paid':'unpaid';
-        const printCell=row.insertCell(6);
-        const printBtn=document.createElement('button'); printBtn.innerText='فاتورة';
-        printBtn.onclick=()=>printInvoice(person); printCell.appendChild(printBtn);
-        const extendCell=row.insertCell(7);
-        const extendBtn=document.createElement('button'); extendBtn.innerText='تمديد';
-        extendBtn.onclick=()=>extendSubscription(index); extendCell.appendChild(extendBtn);
-        const deleteCell=row.insertCell(8);
-        const deleteBtn=document.createElement('button'); deleteBtn.innerText='حذف نهائي';
-        deleteBtn.onclick=()=>{ if(confirm('هل تريد حذف هذا الشخص نهائيًا؟')){ persons.splice(index,1); saveData(); updatePersonsTable(); } };
-        deleteCell.appendChild(deleteBtn);
-
-        total+=person.amount; if(person.paid) paidSum+=person.amount; else unpaidSum+=person.amount;
-    });
-    updateDashboard(total,paidSum,unpaidSum);
-    checkExpired();
+function updateCustomerTable(){
+const tbody=document.querySelector('#customerTable tbody');
+tbody.innerHTML='';
+customers.forEach((c,i)=>{
+const tr=document.createElement('tr');
+tr.innerHTML=`<td>${c.generator}</td><td>${c.name}</td><td>${c.amp}</td><td>${c.plan}</td><td>${c.price}</td><td>${c.endDate}</td>
+<td><button class="extendBtn">تمديد</button></td>
+<td><button class="deleteBtn">حذف</button></td>
+<td><div id="qr${i}"></div></td>`;
+tbody.appendChild(tr);
+new QRCode(document.getElementById(`qr${i}`),{text:`${c.name} - ${c.generator}`,width:70,height:70});
+});
 }
 
-// ===================== تمديد الاشتراك =====================
+document.querySelector('#customerTable tbody').addEventListener('click', function(e){
+if(e.target && e.target.tagName==='BUTTON'){
+const rowIndex = e.target.closest('tr').rowIndex - 1;
+if(e.target.classList.contains('deleteBtn')) deleteCustomer(rowIndex);
+if(e.target.classList.contains('extendBtn')) extendSubscription(rowIndex);
+}
+});
+
 function extendSubscription(index){
-    const months=parseInt(prompt('كم شهر تريد تمديد الاشتراك؟','1'));
-    if(months>0){
-        persons[index].months+=months;
-        persons[index].endDate.setMonth(persons[index].endDate.getMonth()+months);
-        persons[index].amount=persons[index].amps*persons[index].line.price*persons[index].months;
-        saveData(); updatePersonsTable();
-    }
+let endDate=new Date(customers[index].endDate);
+endDate.setMonth(endDate.getMonth()+1); // تمديد شهر كامل تلقائي
+customers[index].endDate=endDate.toISOString().split('T')[0];
+localStorage.setItem('customers',JSON.stringify(customers));
+updateCustomerTable();
+updateDashboard();
+const c=customers[index];
+if(confirm(`هل تريد طباعة فاتورة تمديد الاشتراك للزبون ${c.name}?`)){addInvoice(c.generator,c.name,c.amp,c.plan,c.amp*plans.find(p=>p.name===c.plan).price);}
 }
 
-// ===================== طباعة فاتورة فردية =====================
-function printInvoice(person){
-    const generatorName = prompt("أدخل اسم المولد:", "مولد علي") || "مولد علي";
-    const printWindow=window.open('','_blank','width=800,height=600');
-    printWindow.document.write(`
-        <html><head><title>فاتورة ${person.name}</title>
-        <style>
-        body{font-family:'Tajawal',sans-serif; background:#121212; color:#e0e0e0; padding:20px;}
-        .invoice{padding:25px; border:3px solid #00cc99; border-radius:12px; background:#1f1f1f; color:#fff;}
-        .invoice h2,h3{text-align:center; color:#00cc99;}
-        .invoice p{margin:5px 0;}
-        .invoice hr{border:1px solid #00cc99; margin:10px 0;}
-        </style>
-        </head><body>
-        <div class="invoice">
-        <h2>برنامج مولدات هادي</h2>
-        <h3>فاتورة كهرباء احترافية</h3>
-        <p><strong>اسم الشخص:</strong> ${person.name}</p>
-        <p><strong>المولد:</strong> ${generatorName}</p>
-        <p><strong>الخط:</strong> ${person.line.name}</p>
-        <p><strong>عدد الأمبير:</strong> ${person.amps}</p>
-        <p><strong>مدة الاشتراك:</strong> ${person.months} شهر</p>
-        <p><strong>المبلغ:</strong> ${person.amount} د.ع</p>
-        <p><strong>تاريخ البداية:</strong> ${person.startDate.toLocaleDateString()}</p>
-        <p><strong>تاريخ الانتهاء:</strong> ${person.endDate.toLocaleDateString()}</p>
-        <p><strong>حالة الدفع:</strong> ${person.paid?'مدفوع':'غير مدفوع'}</p>
-        <hr>
-        </div></body></html>`);
-    printWindow.document.close();
-    printWindow.print();
+function deleteCustomer(index){customers.splice(index,1);localStorage.setItem('customers',JSON.stringify(customers));updateCustomerTable();updateDashboard();}
+
+function addInvoice(generator,name,amp,plan,price){invoices.push({generator,name,amp,plan,price});localStorage.setItem('invoices',JSON.stringify(invoices));updateInvoiceTable();updateDashboard();}
+function updateInvoiceTable(){const tbody=document.querySelector('#invoiceTable tbody');tbody.innerHTML='';invoices.forEach((inv,i)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${inv.generator}</td><td>${inv.name}</td><td>${inv.amp}</td><td>${inv.plan}</td><td>${inv.price}</td><td><button class="printBtn">طباعة</button></td>`;tbody.appendChild(tr);});}
+
+document.querySelector('#invoiceTable tbody').addEventListener('click', function(e){
+if(e.target && e.target.classList.contains('printBtn')){
+const rowIndex = e.target.closest('tr').rowIndex -1;
+printInvoice(rowIndex);
+}
+});
+
+function printInvoice(index){
+const inv=invoices[index];
+const w=window.open('');
+w.document.write(`<html><head><title>فاتورة</title><style>
+body{font-family:'Segoe UI',Tahoma,sans-serif;text-align:center;padding:30px;background:#fefefe;color:#000;}
+h2{color:#1976d2;font-size:28px;margin-bottom:10px;}
+p{font-size:20px;margin:5px;}
+hr{margin:20px 0;border:none;height:2px;background:#1976d2;}
+.footer{margin-top:15px;font-size:18px;color:#1976d2;}
+</style></head><body>
+<h2>فاتورة هادي مولدات</h2>
+<p><b>المولد:</b> ${inv.generator}</p>
+<p><b>الزبون:</b> ${inv.name}</p>
+<p><b>الخطة:</b> ${inv.plan}</p>
+<p><b>الأمبير:</b> ${inv.amp}</p>
+<p><b>السعر:</b> ${inv.price}</p>
+<hr>
+<p class="footer">شكراً لاستخدامكم برنامج هادي مولدات</p>
+</body></html>`);
+w.document.close();
+w.print();
 }
 
-// ===================== طباعة جميع الفواتير =====================
-function printAllInvoices() {
-    const generatorName = prompt("أدخل اسم المولد لجميع الفواتير:", "مولد علي") || "مولد علي";
-    if (persons.length === 0) { alert("لا توجد فواتير للطباعة"); return; }
-
-    let content = '';
-    persons.forEach(person => {
-        content += `
-        <div class="invoice" style="margin-bottom:30px;">
-            <h2>برنامج مولدات هادي</h2>
-            <h3>فاتورة كهرباء احترافية</h3>
-            <p><strong>اسم الشخص:</strong> ${person.name}</p>
-            <p><strong>المولد:</strong> ${generatorName}</p>
-            <p><strong>الخط:</strong> ${person.line.name}</p>
-            <p><strong>عدد الأمبير:</strong> ${person.amps}</p>
-            <p><strong>مدة الاشتراك:</strong> ${person.months} شهر</p>
-            <p><strong>المبلغ:</strong> ${person.amount} د.ع</p>
-            <p><strong>تاريخ البداية:</strong> ${person.startDate.toLocaleDateString()}</p>
-            <p><strong>تاريخ الانتهاء:</strong> ${person.endDate.toLocaleDateString()}</p>
-            <p><strong>حالة الدفع:</strong> ${person.paid ? 'مدفوع' : 'غير مدفوع'}</p>
-            <hr>
-        </div>`;
-    });
-
-    const iframe = document.createElement('iframe');
-    document.body.appendChild(iframe);
-    const doc = iframe.contentWindow.document;
-    doc.open();
-    doc.write(`
-        <html>
-        <head>
-        <title>جميع الفواتير</title>
-        <style>
-        body{font-family:'Tajawal',sans-serif; background:#121212; color:#e0e0e0;}
-        .invoice {width:100%; padding:20px; border:3px solid #00cc99; border-radius:12px; margin-bottom:30px; background:#1f1f1f; color:#fff;}
-        .invoice h2, .invoice h3 { text-align:center; color:#00cc99; }
-        </style>
-        </head>
-        <body>${content}</body>
-        </html>`);
-    doc.close();
-    iframe.contentWindow.focus();
-    iframe.contentWindow.print();
-    document.body.removeChild(iframe);
+function updateDashboard(){
+document.getElementById('statCustomers').innerHTML=`عدد الزبائن<br><b>${customers.length}</b>`;
+const totalInvoices=invoices.reduce((sum,inv)=>sum+inv.price,0);
+document.getElementById('statInvoices').innerHTML=`مجموع الفواتير<br><b>${totalInvoices}</b>`;
+const totalExpenses=0;
+document.getElementById('statExpenses').innerHTML=`المصاريف<br><b>${totalExpenses}</b>`;
+const netProfit=totalInvoices-totalExpenses;
+document.getElementById('statProfit').innerHTML=`صافي الربح<br><b>${netProfit}</b>`;
 }
 
-// ===================== لوحة التحكم =====================
-function updateDashboard(total,paid,unpaid){
-    const dash=document.getElementById('dashboard');
-    dash.innerHTML=`<div><h3>إجمالي الفواتير</h3><p>${total} د.ع</p></div>
-                    <div><h3>المدفوعة</h3><p>${paid} د.ع</p></div>
-                    <div><h3>غير المدفوعة</h3><p>${unpaid} د.ع</p></div>`;
+function logout(){
+document.getElementById('loginDiv').classList.remove('hidden');
+document.getElementById('sidebar').classList.add('hidden');
+['dashboard','customers','plans','invoices'].forEach(s=>{const el=document.getElementById(s);if(el) el.classList.add('hidden');});
 }
 
-// ===================== التنبيهات =====================
-function showAlert(message){
-    const box=document.getElementById('alertBox'); const sound=document.getElementById('alertSound');
-    box.innerText='تنبيه: الاشتراكات المنتهية وغير المدفوعة: '+message;
-    box.style.display='block'; sound.play();
-    setTimeout(()=>{box.style.display='none';},8000);
-}
-function checkExpired(){
-    const now=new Date();
-    const expired=persons.filter(p=>p.endDate<now && !p.paid).map(p=>p.name);
-    if(expired.length>0) showAlert(expired.join(', '));
-}
+updatePlanOptions();
+updateCustomerTable();
+updateInvoiceTable();
+updateDashboard();
 
-// ===================== الفلاتر =====================
-function showAll(){ currentFilter='all'; updatePersonsTable(); }
-function showUnpaid(){ currentFilter='unpaid'; updatePersonsTable(); }
-function showExpired(){ currentFilter='expired'; updatePersonsTable(); }
-
-// ===================== تحميل البيانات =====================
-updateLinesTable(); updateLineOptions(); updatePersonsTable();
-setInterval(updatePersonsTable,60000);
-
+});
 </script>
+
 </body>
 </html>
+
+
