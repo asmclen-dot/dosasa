@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>هادي مولدات - Sunmi</title>
+<title>هادي مولدات Sunmi Full</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#0b1e2d;color:#fff;}
-header{background:#1976d2;padding:20px;text-align:center;font-size:32px;font-weight:bold;}
-.container{display:flex;height:calc(100vh - 70px);}
-.sidebar{width:200px;background:#1b2730;padding:10px;display:flex;flex-direction:column;}
-.sidebar button{margin:10px 0;padding:20px;border:none;border-radius:15px;background:#1565c0;color:#fff;font-size:20px;cursor:pointer;transition:0.3s;}
-.sidebar button:hover{background:#42a5f5;}
-.main{flex:1;padding:20px;overflow-y:auto;}
-.card{background:#273746;padding:25px;border-radius:20px;margin-bottom:20px;}
-input,select,button{padding:15px;margin:5px 0;width:100%;border-radius:15px;border:none;font-size:18px;}
-button{background:#1565c0;color:#fff;cursor:pointer;transition:0.3s;}
-button:hover{background:#42a5f5;}
-table{width:100%;border-collapse: collapse;margin-top:15px;font-size:18px;}
-th,td{border:1px solid #607d8b;padding:12px;text-align:center;}
-th{background:#1565c0;color:#fff;}
+body,html{margin:0;padding:0;width:100%;height:100%;font-family:'Segoe UI',Tahoma,sans-serif;background:#0b1e2d;color:#fff;}
+header{background:#ff5722;padding:25px;text-align:center;font-size:36px;font-weight:bold;}
+.container{display:flex;height:calc(100vh - 85px);}
+.sidebar{width:230px;background:#1c2331;padding:15px;display:flex;flex-direction:column;}
+.sidebar button{margin:15px 0;padding:25px;border:none;border-radius:20px;background:#ff7043;color:#fff;font-size:22px;cursor:pointer;transition:0.3s;}
+.sidebar button:hover{background:#ff8a65;}
+.main{flex:1;padding:25px;overflow-y:auto;}
+.card{background:#273746;padding:30px;border-radius:25px;margin-bottom:25px;box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+input,select,button{padding:20px;margin:8px 0;width:100%;border-radius:20px;border:none;font-size:20px;}
+button{background:#ff7043;color:#fff;cursor:pointer;transition:0.3s;}
+button:hover{background:#ff8a65;}
+table{width:100%;border-collapse: collapse;margin-top:20px;font-size:20px;}
+th,td{border:2px solid #607d8b;padding:15px;text-align:center;}
+th{background:#ff7043;color:#fff;}
 .hidden{display:none;}
 .qr-section{text-align:center;margin-top:5px;}
 @media print {
@@ -27,16 +27,16 @@ th{background:#1565c0;color:#fff;}
     #printInvoice, #printInvoice * { visibility: visible; }
     #printInvoice { 
         position: absolute; left: 0; top: 0; width: 80mm; 
-        font-size: 28px; color:#000; background:#fff; 
-        line-height:1.5; 
+        font-size: 32px; color:#000; background:#fff; 
+        line-height:1.6; 
     }
-    #printInvoice h2 { font-size: 36px; }
-    #printInvoice p { font-size: 28px; margin:10px 0; }
+    #printInvoice h2 { font-size: 40px; }
+    #printInvoice p { font-size: 32px; margin:12px 0; }
 }
 </style>
 </head>
 <body>
-<header>هادي مولدات</header>
+<header>هادي مولدات Sunmi Full</header>
 <div class="container">
 <div class="sidebar hidden" id="sidebar">
 <button id="dashBtn">لوحة التحكم</button>
@@ -105,15 +105,17 @@ var plans=[{name:'عادي',price:1000},{name:'VIP',price:2000},{name:'طارئ'
 var invoices=JSON.parse(localStorage.getItem('invoices'))||[];
 
 var planSelect=document.getElementById('customerPlan');
-for(var i=0;i<plans.length;i++){var opt=document.createElement('option');opt.value=plans[i].name;opt.textContent=plans[i].name;planSelect.appendChild(opt);}
+plans.forEach(p=>{
+let opt=document.createElement('option'); opt.value=p.name; opt.textContent=p.name; planSelect.appendChild(opt);
+});
 
 document.getElementById('loginBtn').onclick=function(){
-var username=document.getElementById('username').value;
-var password=document.getElementById('password').value;
+var username=document.getElementById('username').value.trim();
+var password=document.getElementById('password').value.trim();
 var role=document.getElementById('role').value;
-var user=null;
-for(var i=0;i<users.length;i++){if(users[i].username==username && users[i].password==password && users[i].role==role){user=users[i];break;}}
-if(user){postLogin(user);}else alert('بيانات غير صحيحة');};
+var user=users.find(u=>u.username==username && u.password==password && u.role==role);
+if(user){postLogin(user);}else alert('بيانات غير صحيحة');
+};
 
 function postLogin(user){
 document.getElementById('loginDiv').classList.add('hidden');
@@ -123,8 +125,7 @@ showSection('dashboard');
 }
 
 function showSection(section){
-var sections=['dashboard','customers','invoices'];
-for(var i=0;i<sections.length;i++){document.getElementById(sections[i]).classList.add('hidden');}
+['dashboard','customers','invoices'].forEach(s=>document.getElementById(s).classList.add('hidden'));
 document.getElementById(section).classList.remove('hidden');
 }
 
@@ -134,37 +135,36 @@ document.getElementById('invBtn').onclick=function(){showSection('invoices');};
 document.getElementById('logoutBtn').onclick=function(){
 document.getElementById('loginDiv').classList.remove('hidden');
 document.getElementById('sidebar').classList.add('hidden');
-var sections=['dashboard','customers','invoices'];
-for(var i=0;i<sections.length;i++){document.getElementById(sections[i]).classList.add('hidden');}};
+['dashboard','customers','invoices'].forEach(s=>document.getElementById(s).classList.add('hidden'));
+};
 
 function updateCustomerTable(){
 var tbody=document.querySelector('#customerTable tbody'); tbody.innerHTML='';
-for(var i=0;i<customers.length;i++){
-var c=customers[i];
+customers.forEach((c,i)=>{
 var tr=document.createElement('tr');
 tr.innerHTML='<td>'+c.generator+'</td><td>'+c.name+'</td><td>'+c.amp+'</td><td>'+c.plan+'</td><td>'+c.price+'</td><td>'+c.endDate+'</td>'+
 '<td><button class="extendBtn">تمديد</button></td>'+
 '<td><button class="deleteBtn">حذف</button></td>'+
 '<td><div id="qr'+i+'" class="qr-section"></div></td>';
 tbody.appendChild(tr);
-new QRCode(document.getElementById('qr'+i),{text:c.name+' - '+c.generator,width:90,height:90});
-}
+new QRCode(document.getElementById('qr'+i),{text:c.name+' - '+c.generator,width:100,height:100});
+});
 }
 
 function updateInvoiceTable(){
 var tbody=document.querySelector('#invoiceTable tbody'); tbody.innerHTML='';
-for(var i=0;i<invoices.length;i++){
-var inv=invoices[i];
+invoices.forEach((inv,i)=>{
 var tr=document.createElement('tr');
 tr.innerHTML='<td>'+inv.generator+'</td><td>'+inv.name+'</td><td>'+inv.amp+'</td><td>'+inv.plan+'</td><td>'+inv.price+'</td>'+
 '<td><button class="printBtn">طباعة مباشرة</button></td>';
 tbody.appendChild(tr);
-tr.querySelector('.printBtn').addEventListener('click',function(index=i){ printInvoice(index); });
-}
+tr.querySelector('.printBtn').addEventListener('click',function(){ printInvoice(i); });
+});
 }
 
 function printInvoice(index){
-var inv=invoices[index];
+let inv=invoices[index];
+if(!inv) { alert("خطأ: الفاتورة غير موجود"); return; }
 document.getElementById('invGenerator').innerText=inv.generator;
 document.getElementById('invName').innerText=inv.name;
 document.getElementById('invPlan').innerText=inv.plan;
@@ -172,14 +172,14 @@ document.getElementById('invAmp').innerText=inv.amp;
 document.getElementById('invPrice').innerText=inv.price;
 document.getElementById('printInvoice').classList.remove('hidden');
 document.getElementById('invQR').innerHTML='';
-new QRCode(document.getElementById('invQR'), { text: inv.name+' - '+inv.generator, width: 120, height: 120 });
+new QRCode(document.getElementById('invQR'), { text: inv.name+' - '+inv.generator, width: 140, height: 140 });
 window.print();
 document.getElementById('printInvoice').classList.add('hidden');
 }
 
 document.getElementById('addCustomerBtn').onclick=function(){
-var generator=document.getElementById('generatorName').value;
-var name=document.getElementById('customerName').value;
+var generator=document.getElementById('generatorName').value.trim();
+var name=document.getElementById('customerName').value.trim();
 var amp=parseInt(document.getElementById('customerAmp').value);
 var plan=document.getElementById('customerPlan').value;
 if(!name||!amp||!generator){alert('املأ جميع الحقول'); return;}
@@ -217,7 +217,7 @@ if(confirm('هل تريد طباعة فاتورة تمديد الاشتراك؟'
 
 function updateDashboard(){
 document.getElementById('statCustomers').innerText=customers.length;
-var total=0; for(var i=0;i<invoices.length;i++){total+=invoices[i].price;}
+var total=0; invoices.forEach(inv=>{total+=inv.price;});
 document.getElementById('statInvoices').innerText=total;
 document.getElementById('statProfit').innerText=total;
 }
@@ -226,9 +226,6 @@ updateCustomerTable(); updateInvoiceTable(); updateDashboard();
 </script>
 </body>
 </html>
-
-
-
 
 
 
