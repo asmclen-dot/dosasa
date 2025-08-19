@@ -2,50 +2,53 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>هادي مولدات — إدارة + فاتورة 58×160</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>هادي مولدات — نظام متكامل</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root{
   --brand:#ff6a2a;--bg:#0b1e2d;--card:#233444;--muted:#9fb4c2;--ink:#ffffff;--line:#355066;
-  --ok:#22c55e;--warn:#facc15;--danger:#ef4444;
+  --ok:#22c55e;--warn:#facc15;--danger:#ef4444;--info:#3b82f6;
 }
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif}
-header{background:var(--brand);padding:18px 14px;text-align:center;font-size:28px;font-weight:900;letter-spacing:.3px}
-.container{display:flex;min-height:calc(100vh - 64px)}
-.sidebar{width:260px;background:#121b24;padding:14px;display:none;flex-direction:column;gap:10px;position:sticky;top:0;height:calc(100vh - 64px);overflow:auto}
-.sidebar .title{font-weight:900;color:#cfe7f5;margin-bottom:6px}
-.sidebar button{border:none;border-radius:16px;background:var(--brand);color:#fff;font-size:18px;padding:14px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif;touch-action:pan-y}
+header{background:var(--brand);padding:14px 10px;text-align:center;font-size:22px;font-weight:900;position:sticky;top:0;z-index:10}
+.container{display:flex;min-height:calc(100vh - 52px);flex-direction:column}
+.sidebar{width:260px;background:#121b24;padding:12px;display:none;flex-direction:column;gap:8px;position:fixed;top:52px;bottom:0;right:0;overflow-y:auto;z-index:9}
+.sidebar .title{font-weight:900;color:#cfe7f5;margin-bottom:6px;font-size:16px}
+.sidebar button{border:none;border-radius:14px;background:var(--brand);color:#fff;font-size:16px;padding:12px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);margin-bottom:6px}
 .sidebar button:hover{filter:brightness(1.08)}
-.main{flex:1;padding:16px;overflow:auto}
-.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card h2,.card h3{margin:.2rem 0 1rem}
-.row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-input,select,button{width:100%;padding:12px 14px;border:none;border-radius:14px;font-size:16px}
+.main{flex:1;padding:12px;overflow:auto}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.card h2,.card h3{margin:.2rem 0 12px;font-size:18px}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.row-5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+input,select,button{width:100%;padding:10px 12px;border:none;border-radius:12px;font-size:15px;appearance:none}
 input,select{background:#192735;color:#fff;outline:1px solid #223445}
 button.cta{background:var(--brand);color:#fff;font-weight:700}
 button.cta:hover{filter:brightness(1.08)}
 button.ghost{background:#10202c;color:#cfe7f5;outline:1px solid #2a4152}
-.flex{display:flex;gap:10px;align-items:center}
+.flex{display:flex;gap:8px;align-items:center}
 .space{height:6px}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
-th,td{border:1px solid var(--line);padding:10px;text-align:center}
-th{background:#ff8355;color:#fff}
-.badge{display:inline-block;background:#0f2736;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:#cfe7f5}
-.status{padding:4px 10px;border-radius:999px;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:#ff8355;color:#fff;font-size:14px}
+.badge{display:inline-block;background:#0f2736;border:1px solid var(--line);border-radius:999px;padding:5px 8px;font-size:12px;color:#cfe7f5}
+.status{padding:4px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
 .status.warn{background:#3a2f05;color:#ffd54a;border:1px solid #a4830a}
 .status.ok{background:#0d2b17;color:#8df2b1;border:1px solid #21a061}
 .status.due{background:#3a0a0a;color:#ff9c9c;border:1px solid #b64040}
+.status.info{background:#0a1a3a;color:#9cc5ff;border:1px solid #2a5bb6}
 
 /* ===== فاتورة 58×160mm مطورة ===== */
 #printInvoice{
   display:none;width:58mm;height:160mm;background:#fff;color:#000;
-  font-family:'Cairo',sans-serif;line-height:1.7;padding:4mm 3mm
+  font-family:'Cairo',sans-serif;line-height:1.6;padding:4mm 3mm
 }
 .inv-head{text-align:center;border-bottom:2px solid #000;padding-bottom:2mm;margin-bottom:2mm}
 .inv-title{font-size:6.2mm;font-weight:900;letter-spacing:.2mm}
@@ -59,7 +62,7 @@ th{background:#ff8355;color:#fff}
 .inv-footer{border-top:2px solid #000;margin-top:2mm;padding-top:2mm;text-align:center;font-size:3.2mm}
 #invQR{margin-top:1.5mm;text-align:center}
 
-/* طباعة Chrome/Sunmi */
+/* طباعة Sunmi V2 */
 @media print{
   body *{visibility:hidden}
   #printInvoice, #printInvoice *{visibility:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -69,15 +72,48 @@ th{background:#ff8355;color:#fff}
 
 /* وضع نهاري */
 .light body{background:#f5f7fb;color:#0b1e2d}
-.light .card{background:#ffffff;color:#0b1e2d}
+.light .card{background:#ffffff;color:#0b1e2d;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .light .sidebar{background:#f0f4f8}
 .light input,.light select{background:#ffffff;color:#0b1e2d;outline:1px solid #d2dbe4}
 .light th, .light td{border-color:#e1e6ee}
 .light th{background:#ff6a2a;color:#fff}
+
+/* تحسينات للجوال */
+@media (max-width: 768px){
+  header{font-size:18px;padding:12px 8px}
+  .sidebar{width:220px;padding:10px}
+  .card{padding:12px;border-radius:14px}
+  .row,.row-3,.row-4,.row-5{grid-template-columns:1fr;gap:6px}
+  input,select,button{padding:8px 10px;font-size:14px}
+  table{font-size:13px}
+  th,td{padding:6px}
+  .card h2,.card h3{font-size:16px}
+}
+
+/* عناصر خاصة بلوحة التحكم */
+.dashboard-stats{display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:10px}
+.stat-card{background:var(--card);border-radius:14px;padding:12px;text-align:center}
+.stat-card h3{font-size:14px;margin:0 0 8px;color:var(--muted)}
+.stat-value{font-size:24px;font-weight:900;margin:4px 0}
+.stat-change{font-size:12px;display:inline-block;padding:2px 6px;border-radius:10px}
+.stat-up{background:#0d2b17;color:#8df2b1}
+.stat-down{background:#3a0a0a;color:#ff9c9c}
+.chart-container{position:relative;height:250px;width:100%}
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fit, minmax(120px, 1fr));gap:8px;margin:12px 0}
+.quick-action{background:var(--card);border-radius:12px;padding:10px;text-align:center;cursor:pointer;transition:transform 0.2s}
+.quick-action:hover{transform:translateY(-2px)}
+.quick-action i{font-size:24px;margin-bottom:6px;display:block}
+.recent-table{width:100%;font-size:13px}
+.recent-table th{font-size:13px}
 </style>
 </head>
 <body>
-<header>هادي مولدات — نظام إدارة + فاتورة 58×160</header>
+<header>
+  <div class="flex" style="justify-content:space-between;align-items:center">
+    <span>هادي مولدات</span>
+    <button id="menuBtn" class="ghost" style="width:auto;padding:6px 10px">☰ القائمة</button>
+  </div>
+</header>
 
 <div class="container">
   <aside class="sidebar" id="sidebar">
@@ -87,7 +123,10 @@ th{background:#ff8355;color:#fff}
     <button data-sec="plans">أنواع الاشتراكات</button>
     <button data-sec="customers">الزبائن</button>
     <button data-sec="invoices">الفواتير</button>
-    <button id="toggleTheme" class="ghost">تبديل الوضع (ليلي/نهاري)</button>
+    <button data-sec="expenses">المصاريف</button>
+    <div class="title">الإجراءات</div>
+    <button id="toggleTheme" class="ghost">تبديل الوضع</button>
+    <button id="quickInvoice" class="ghost">فاتورة سريعة</button>
     <button id="logoutBtn" class="ghost">تسجيل خروج</button>
   </aside>
 
@@ -112,12 +151,66 @@ th{background:#ff8355;color:#fff}
     <!-- لوحة التحكم -->
     <section id="dashboard" class="card" hidden>
       <h2>لوحة التحكم</h2>
-      <div class="row-4">
-        <div class="card"><h3>الزبائن</h3><div id="statCustomers" style="font-size:28px;font-weight:900">0</div></div>
-        <div class="card"><h3>عدد الفواتير</h3><div id="statInvoices" style="font-size:28px;font-weight:900">0</div></div>
-        <div class="card"><h3>إجمالي المبالغ</h3><div id="statProfit" style="font-size:28px;font-weight:900">0</div></div>
-        <div class="card"><h3>اشتراكات توشك على الانتهاء</h3><div id="statWarn" style="font-size:28px;font-weight:900">0</div></div>
+      
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <h3>الزبائن</h3>
+          <div class="stat-value" id="statCustomers">0</div>
+          <span class="stat-change stat-up" id="customersChange">+0%</span>
+        </div>
+        <div class="stat-card">
+          <h3>الفواتير</h3>
+          <div class="stat-value" id="statInvoices">0</div>
+          <span class="stat-change stat-up" id="invoicesChange">+0%</span>
+        </div>
+        <div class="stat-card">
+          <h3>الإيرادات</h3>
+          <div class="stat-value" id="statProfit">0 د.ع</div>
+          <span class="stat-change stat-up" id="profitChange">+0%</span>
+        </div>
+        <div class="stat-card">
+          <h3>المصاريف</h3>
+          <div class="stat-value" id="statExpenses">0 د.ع</div>
+          <span class="stat-change stat-down" id="expensesChange">+0%</span>
+        </div>
+        <div class="stat-card">
+          <h3>الأرباح</h3>
+          <div class="stat-value" id="statNetProfit">0 د.ع</div>
+          <span class="stat-change stat-up" id="netProfitChange">+0%</span>
+        </div>
       </div>
+
+      <div class="quick-actions">
+        <div class="quick-action" data-sec="customers">
+          <span>➕</span>
+          <span>زبون جديد</span>
+        </div>
+        <div class="quick-action" data-sec="invoices">
+          <span>🧾</span>
+          <span>فاتورة جديدة</span>
+        </div>
+        <div class="quick-action" data-sec="expenses">
+          <span>💸</span>
+          <span>إضافة مصروف</span>
+        </div>
+        <div class="quick-action" id="printLastInvoice">
+          <span>🖨️</span>
+          <span>طباعة أخيرة</span>
+        </div>
+      </div>
+
+      <h3>إحصائيات الشهر الحالي</h3>
+      <div class="chart-container">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+
+      <h3>أحدث الفواتير</h3>
+      <table class="recent-table">
+        <thead>
+          <tr><th>#</th><th>الزبون</th><th>المبلغ</th><th>التاريخ</th><th>طباعة</th></tr>
+        </thead>
+        <tbody id="recentInvoices"></tbody>
+      </table>
     </section>
 
     <!-- الإعدادات -->
@@ -130,6 +223,10 @@ th{background:#ff8355;color:#fff}
       <div class="row">
         <input id="bizAddress" placeholder="العنوان (اختياري)">
         <input id="bizNote" placeholder="ملاحظة أسفل الفاتورة (اختياري)">
+      </div>
+      <div class="row">
+        <input id="bizTax" type="number" placeholder="ضريبة القيمة المضافة (%)">
+        <input id="bizVatNumber" placeholder="رقم التسجيل الضريبي (اختياري)">
       </div>
       <div class="flex">
         <button id="saveSettings" class="cta">حفظ الإعدادات</button>
@@ -183,16 +280,25 @@ th{background:#ff8355;color:#fff}
           <option value="12">شهر ثاني عشر (ديسمبر)</option>
         </select>
       </div>
+      <div class="row">
+        <input id="customerAddress" placeholder="عنوان الزبون (اختياري)">
+        <input id="customerNotes" placeholder="ملاحظات (اختياري)">
+      </div>
       <button id="addCustomerBtn" class="cta">إضافة زبون</button>
 
       <div class="row">
         <input id="searchBox" placeholder="بحث باسم الزبون/المولد/الخطة">
-        <div class="badge" id="nearExpBadge">الاقتراب من الانتهاء يظهر بعلامة</div>
+        <select id="filterStatus">
+          <option value="all">جميع الحالات</option>
+          <option value="active">نشيط فقط</option>
+          <option value="expired">منتهي فقط</option>
+          <option value="warning">تحذير</option>
+        </select>
       </div>
 
       <table id="customerTable">
         <thead>
-          <tr><th>#</th><th>المولد</th><th>الاسم</th><th>الهاتف</th><th>عدد الأمبيرات</th><th>نوع الاشتراك</th><th>الشهر</th><th>السعر</th><th>انتهاء</th><th>حالة</th><th>تمديد</th><th>فاتورة</th><th>حذف</th></tr>
+          <tr><th>#</th><th>المولد</th><th>الاسم</th><th>الهاتف</th><th>الأمبير</th><th>الاشتراك</th><th>الشهر</th><th>السعر</th><th>انتهاء</th><th>حالة</th><th>إجراءات</th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -201,9 +307,74 @@ th{background:#ff8355;color:#fff}
     <!-- الفواتير -->
     <section id="invoices" class="card" hidden>
       <h2>الفواتير</h2>
+      <div class="row">
+        <input id="invoiceSearch" placeholder="بحث برقم الفاتورة/الزبون">
+        <select id="invoiceFilter">
+          <option value="all">جميع الفواتير</option>
+          <option value="today">اليوم</option>
+          <option value="week">هذا الأسبوع</option>
+          <option value="month">هذا الشهر</option>
+        </select>
+      </div>
       <table id="invoiceTable">
         <thead>
-          <tr><th>#</th><th>المولد</th><th>الزبون</th><th>الهاتف</th><th>عدد الأمبيرات</th><th>نوع الاشتراك</th><th>الشهر</th><th>السعر</th><th>تاريخ الانتهاء</th><th>طباعة</th></tr>
+          <tr><th>#</th><th>المولد</th><th>الزبون</th><th>الهاتف</th><th>الأمبير</th><th>الاشتراك</th><th>المبلغ</th><th>التاريخ</th><th>طباعة</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- المصاريف -->
+    <section id="expenses" class="card" hidden>
+      <h2>إدارة المصاريف</h2>
+      <div class="row">
+        <input id="expenseName" placeholder="وصف المصروف">
+        <input id="expenseAmount" type="number" placeholder="المبلغ (د.ع)">
+      </div>
+      <div class="row">
+        <select id="expenseCategory">
+          <option value="صيانة">صيانة</option>
+          <option value="وقود">وقود</option>
+          <option value="رواتب">رواتب</option>
+          <option value="كهرباء">كهرباء</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+        <input id="expenseDate" type="date" placeholder="التاريخ">
+      </div>
+      <div class="row">
+        <input id="expenseNotes" placeholder="ملاحظات (اختياري)">
+        <button id="addExpenseBtn" class="cta">إضافة مصروف</button>
+      </div>
+
+      <h3>سجل المصاريف</h3>
+      <div class="row">
+        <select id="expenseFilterMonth">
+          <option value="0">كل الأشهر</option>
+          <option value="1">يناير</option>
+          <option value="2">فبراير</option>
+          <option value="3">مارس</option>
+          <option value="4">أبريل</option>
+          <option value="5">مايو</option>
+          <option value="6">يونيو</option>
+          <option value="7">يوليو</option>
+          <option value="8">أغسطس</option>
+          <option value="9">سبتمبر</option>
+          <option value="10">أكتوبر</option>
+          <option value="11">نوفمبر</option>
+          <option value="12">ديسمبر</option>
+        </select>
+        <select id="expenseFilterCategory">
+          <option value="all">كل الفئات</option>
+          <option value="صيانة">صيانة</option>
+          <option value="وقود">وقود</option>
+          <option value="رواتب">رواتب</option>
+          <option value="كهرباء">كهرباء</option>
+          <option value="أخرى">أخرى</option>
+        </select>
+      </div>
+      <table id="expenseTable">
+        <thead>
+          <tr><th>#</th><th>التاريخ</th><th>الوصف</th><th>الفئة</th><th>المبلغ</th><th>ملاحظات</th><th>حذف</th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -263,8 +434,10 @@ const monthNamesShort = {
 let state = {
   customers: JSON.parse(localStorage.getItem('hm_customers')||'[]'),
   invoices:  JSON.parse(localStorage.getItem('hm_invoices')||'[]'),
-  settings:  JSON.parse(localStorage.getItem('hm_settings')||'{"bizName":"هادي مولدات","bizPhone":"07xxxxxxxx","bizAddress":"","bizNote":""}'),
-  plans:     JSON.parse(localStorage.getItem('hm_plans')||'[]')
+  expenses:  JSON.parse(localStorage.getItem('hm_expenses')||'[]'),
+  settings:  JSON.parse(localStorage.getItem('hm_settings')||'{"bizName":"هادي مولدات","bizPhone":"07xxxxxxxx","bizAddress":"","bizNote":"","bizTax":0,"bizVatNumber":""}'),
+  plans:     JSON.parse(localStorage.getItem('hm_plans')||'[]'),
+  stats:     JSON.parse(localStorage.getItem('hm_stats')||'{"prevCustomers":0,"prevInvoices":0,"prevProfit":0,"prevExpenses":0}')
 };
 if(state.plans.length===0){
   state.plans=[{name:'عادي',price:1000},{name:'VIP',price:2000},{name:'طارئ',price:3000}];
@@ -277,14 +450,19 @@ const todayISO = ()=> new Date().toISOString().split('T')[0];
 function addMonths(dateISO, m=1){ const d=new Date(dateISO||Date.now()); d.setMonth(d.getMonth()+m); return d.toISOString().split('T')[0]; }
 function daysBetween(aISO,bISO){ return Math.ceil((new Date(bISO)-new Date(aISO))/86400000); }
 function invNo(){ return 'H-' + Date.now().toString().slice(-8); }
-function persist(){ localStorage.setItem('hm_customers',JSON.stringify(state.customers));
+function persist(){ 
+  localStorage.setItem('hm_customers',JSON.stringify(state.customers));
   localStorage.setItem('hm_invoices',JSON.stringify(state.invoices));
+  localStorage.setItem('hm_expenses',JSON.stringify(state.expenses));
   localStorage.setItem('hm_settings',JSON.stringify(state.settings));
-  localStorage.setItem('hm_plans',JSON.stringify(state.plans)); }
+  localStorage.setItem('hm_plans',JSON.stringify(state.plans));
+  localStorage.setItem('hm_stats',JSON.stringify(state.stats));
+}
 
 /* ========= تنقل الأقسام ========= */
-const sections=['dashboard','settings','plans','customers','invoices'];
+const sections=['dashboard','settings','plans','customers','invoices','expenses'];
 function showSection(id){ sections.forEach(s=>$('#'+s).hidden=(s!==id)); }
+$('#menuBtn').onclick=()=>{ $('#sidebar').style.display = $('#sidebar').style.display === 'flex' ? 'none' : 'flex'; };
 $('#toggleTheme').onclick=()=>{ document.documentElement.classList.toggle('light'); };
 
 /* ========= تسجيل الدخول/الخروج ========= */
@@ -304,29 +482,34 @@ function loadSettingsUI(){
   $('#bizPhone').value  = state.settings.bizPhone||'';
   $('#bizAddress').value= state.settings.bizAddress||'';
   $('#bizNote').value   = state.settings.bizNote||'';
+  $('#bizTax').value    = state.settings.bizTax||0;
+  $('#bizVatNumber').value = state.settings.bizVatNumber||'';
 }
 $('#saveSettings').onclick=()=>{
   state.settings.bizName = $('#bizName').value.trim() || 'هادي مولدات';
   state.settings.bizPhone= $('#bizPhone').value.trim() || '07xxxxxxxx';
   state.settings.bizAddress = $('#bizAddress').value.trim() || '';
   state.settings.bizNote = $('#bizNote').value.trim() || '';
+  state.settings.bizTax = parseFloat($('#bizTax').value) || 0;
+  state.settings.bizVatNumber = $('#bizVatNumber').value.trim() || '';
   persist(); alert('تم الحفظ ✅');
 };
 $('#clearAll').onclick=()=>{
   if(!confirm('سيتم حذف كل البيانات المخزنة محليًا. متابعة؟')) return;
   localStorage.clear();
-  state.customers=[]; state.invoices=[]; state.settings={bizName:'هادي مولدات',bizPhone:'07xxxxxxxx',bizAddress:'',bizNote:''};
+  state.customers=[]; state.invoices=[]; state.expenses=[]; 
+  state.settings={bizName:'هادي مولدات',bizPhone:'07xxxxxxxx',bizAddress:'',bizNote:'',bizTax:0,bizVatNumber:''};
   state.plans=[{name:'عادي',price:1000},{name:'VIP',price:2000},{name:'طارئ',price:3000}];
+  state.stats={prevCustomers:0,prevInvoices:0,prevProfit:0,prevExpenses:0};
   persist(); refreshAll(); loadSettingsUI();
   alert('تم التفريغ');
 };
 
 /* ========= أنواع الاشتراكات ========= */
 function renderPlans(){
-  // تعبئة select
   const sel=$('#customerPlan'); sel.innerHTML='';
   state.plans.forEach(p=>{ const o=document.createElement('option'); o.value=p.name; o.textContent=`${p.name} (${p.price} د.ع/أمبير)`; sel.appendChild(o); });
-  // جدول
+  
   const tb=$('#planTable tbody'); tb.innerHTML='';
   state.plans.forEach((p,i)=>{
     const tr=document.createElement('tr');
@@ -354,13 +537,20 @@ function customerRowStatus(c){
   if(d<=3)  return `<span class="status warn">${d} يوم</span>`;
   return `<span class="status ok">ساري</span>`;
 }
-function renderCustomers(filter=''){
+function renderCustomers(filter='', statusFilter='all'){
   const tb=$('#customerTable tbody'); tb.innerHTML='';
   const data = state.customers.filter(c=>{
-    if(!filter) return true;
-    const f=filter.toLowerCase();
-    return [c.name,c.generator,c.plan,c.phone].some(x=> (x||'').toLowerCase().includes(f));
+    if(!filter && statusFilter === 'all') return true;
+    
+    const matchesSearch = !filter || [c.name,c.generator,c.plan,c.phone].some(x=> (x||'').toLowerCase().includes(filter));
+    const matchesStatus = statusFilter === 'all' || 
+      (statusFilter === 'active' && daysBetween(todayISO(),c.endDate) > 3) ||
+      (statusFilter === 'expired' && daysBetween(todayISO(),c.endDate) < 0) ||
+      (statusFilter === 'warning' && daysBetween(todayISO(),c.endDate) <= 3 && daysBetween(todayISO(),c.endDate) >= 0);
+    
+    return matchesSearch && matchesStatus;
   });
+  
   data.forEach((c,i)=>{
     const idx = state.customers.indexOf(c);
     const tr=document.createElement('tr'); tr.dataset.idx=idx;
@@ -375,14 +565,13 @@ function renderCustomers(filter=''){
       <td>${fmt(c.price)}</td>
       <td>${c.endDate}</td>
       <td>${customerRowStatus(c)}</td>
-      <td><button class="cta ext">تمديد</button></td>
-      <td><button class="cta print">فاتورة</button></td>
-      <td><button class="ghost del">حذف</button></td>`;
+      <td>
+        <button class="cta ext" title="تمديد">⏱️</button>
+        <button class="cta print" title="فاتورة">🧾</button>
+        <button class="ghost del" title="حذف">🗑️</button>
+      </td>`;
     tb.appendChild(tr);
   });
-  // إحصائية التحذير
-  const warn = state.customers.filter(c=>daysBetween(todayISO(),c.endDate)<=3).length;
-  $('#statWarn').textContent = warn;
 }
 $('#addCustomerBtn').onclick=()=>{
   const generator=$('#generatorName').value.trim();
@@ -391,11 +580,14 @@ $('#addCustomerBtn').onclick=()=>{
   const amp=parseInt($('#customerAmp').value,10);
   const planName=$('#customerPlan').value;
   const month=parseInt($('#customerMonth').value,10);
+  const address=$('#customerAddress').value.trim();
+  const notes=$('#customerNotes').value.trim();
+  
   if(!generator||!name||!amp||amp<=0) return alert('أكمل الحقول');
   const plan=state.plans.find(p=>p.name===planName);
   const price=plan.price*amp;
   const end=addMonths(todayISO(),1);
-  const rec={generator,name,phone,amp,plan:planName,price,endDate:end,month};
+  const rec={generator,name,phone,amp,plan:planName,price,endDate:end,month,address,notes};
   state.customers.push(rec);
   state.invoices.push({...rec,no:invNo()});
   persist(); refreshAll();
@@ -411,24 +603,38 @@ $('#customerTable').addEventListener('click',e=>{
   }
   if(btn.classList.contains('ext')){
     c.endDate = addMonths(c.endDate,1);
-    // فاتورة تمديد
     state.invoices.push({...c,no:invNo()});
     persist(); refreshAll();
     if(confirm('طباعة فاتورة التمديد؟')) printInvoice(state.invoices.length-1);
   }
   if(btn.classList.contains('print')){
-    // أنشئ فاتورة فورية من السجل الحالي (بدون إدراجٍ مزدوج بالقائمة)
     const tempIndex = state.invoices.push({...c,no:invNo()}) - 1;
     persist(); refreshAll();
     printInvoice(tempIndex);
   }
 });
-$('#searchBox').oninput=(e)=>{ renderCustomers(e.target.value.trim()); };
+$('#searchBox').oninput=(e)=>{ renderCustomers(e.target.value.trim(), $('#filterStatus').value); };
+$('#filterStatus').onchange=()=>{ renderCustomers($('#searchBox').value.trim(), $('#filterStatus').value); };
 
 /* ========= الفواتير ========= */
-function renderInvoices(){
+function renderInvoices(filter='', timeFilter='all'){
   const tb=$('#invoiceTable tbody'); tb.innerHTML='';
-  state.invoices.forEach((v,i)=>{
+  const now = new Date();
+  const data = state.invoices.filter(v=>{
+    if(!filter && timeFilter === 'all') return true;
+    
+    const matchesSearch = !filter || [v.name,v.generator,v.no].some(x=> (x||'').toLowerCase().includes(filter));
+    
+    const invoiceDate = new Date(v.endDate || now);
+    const matchesTime = timeFilter === 'all' ||
+      (timeFilter === 'today' && invoiceDate.toDateString() === now.toDateString()) ||
+      (timeFilter === 'week' && (now - invoiceDate) <= 7 * 24 * 60 * 60 * 1000) ||
+      (timeFilter === 'month' && invoiceDate.getMonth() === now.getMonth() && invoiceDate.getFullYear() === now.getFullYear());
+    
+    return matchesSearch && matchesTime;
+  });
+  
+  data.forEach((v,i)=>{
     const tr=document.createElement('tr'); tr.dataset.idx=i;
     tr.innerHTML=`
       <td>${v.no||i+1}</td>
@@ -437,7 +643,6 @@ function renderInvoices(){
       <td>${v.phone||'-'}</td>
       <td>${v.amp}</td>
       <td>${v.plan}</td>
-      <td>${monthNamesShort[v.month]||'-'}</td>
       <td>${fmt(v.price)}</td>
       <td>${v.endDate||'-'}</td>
       <td><button class="cta printInv">طباعة</button></td>`;
@@ -449,17 +654,69 @@ $('#invoiceTable').addEventListener('click',e=>{
   const idx=+btn.closest('tr').dataset.idx;
   printInvoice(idx);
 });
+$('#invoiceSearch').oninput=(e)=>{ renderInvoices(e.target.value.trim(), $('#invoiceFilter').value); };
+$('#invoiceFilter').onchange=()=>{ renderInvoices($('#invoiceSearch').value.trim(), $('#invoiceFilter').value); };
+
+/* ========= المصاريف ========= */
+function renderExpenses(monthFilter=0, categoryFilter='all'){
+  const tb=$('#expenseTable tbody'); tb.innerHTML='';
+  const data = state.expenses.filter(e=>{
+    const expenseMonth = new Date(e.date || todayISO()).getMonth() + 1;
+    const matchesMonth = monthFilter === 0 || expenseMonth === parseInt(monthFilter);
+    const matchesCategory = categoryFilter === 'all' || e.category === categoryFilter;
+    return matchesMonth && matchesCategory;
+  });
+  
+  data.forEach((e,i)=>{
+    const tr=document.createElement('tr'); tr.dataset.idx=i;
+    tr.innerHTML=`
+      <td>${i+1}</td>
+      <td>${e.date||todayISO()}</td>
+      <td>${e.name}</td>
+      <td>${e.category}</td>
+      <td>${fmt(e.amount)}</td>
+      <td>${e.notes||'-'}</td>
+      <td><button class="ghost delExpense">حذف</button></td>`;
+    tb.appendChild(tr);
+  });
+  
+  // تحديث إحصائيات المصاريف
+  const totalExpenses = data.reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
+  $('#statExpenses').textContent = fmt(totalExpenses);
+}
+$('#addExpenseBtn').onclick=()=>{
+  const name=$('#expenseName').value.trim();
+  const amount=parseFloat($('#expenseAmount').value);
+  const category=$('#expenseCategory').value;
+  const date=$('#expenseDate').value || todayISO();
+  const notes=$('#expenseNotes').value.trim();
+  
+  if(!name||!amount||amount<=0) return alert('أكمل الحقول');
+  
+  state.expenses.push({name,amount,category,date,notes});
+  persist(); refreshAll();
+  $('#expenseName').value=''; $('#expenseAmount').value=''; $('#expenseNotes').value='';
+  alert('تم إضافة المصروف ✅');
+};
+$('#expenseTable').addEventListener('click',e=>{
+  const btn=e.target.closest('.delExpense'); if(!btn) return;
+  const idx=+btn.closest('tr').dataset.idx;
+  if(confirm('تأكيد حذف المصروف؟')) {
+    state.expenses.splice(idx,1);
+    persist(); refreshAll();
+  }
+});
+$('#expenseFilterMonth').onchange=()=>{ renderExpenses($('#expenseFilterMonth').value, $('#expenseFilterCategory').value); };
+$('#expenseFilterCategory').onchange=()=>{ renderExpenses($('#expenseFilterMonth').value, $('#expenseFilterCategory').value); };
 
 /* ========= طباعة الفاتورة ========= */
 function printInvoice(index){
   const inv=state.invoices[index]; if(!inv) return alert('الفاتورة غير موجودة');
-  // رأس
   $('#pi-title').textContent = state.settings.bizName || 'هادي مولدات';
   $('#pi-phone').textContent = 'هاتف: ' + (state.settings.bizPhone || '07xxxxxxxx');
   $('#pi-addr').textContent  = state.settings.bizAddress || '';
   $('#pi-date').textContent  = new Date().toLocaleDateString('ar-IQ');
   $('#pi-no').textContent    = inv.no || (index+1);
-  // جسم
   $('#pi-generator').textContent = inv.generator;
   $('#pi-name').textContent      = inv.name;
   $('#pi-custphone').textContent = inv.phone || '-';
@@ -467,37 +724,166 @@ function printInvoice(index){
   $('#pi-amp').textContent       = inv.amp;
   $('#pi-month').textContent     = monthNames[inv.month] || '-';
   $('#pi-end').textContent       = inv.endDate || '-';
-  $('#pi-price').textContent     = fmt(inv.price);
-  // ملاحظة أسفل الفاتورة
+  
+  // حساب السعر مع الضريبة
+  const taxRate = parseFloat(state.settings.bizTax) || 0;
+  const basePrice = parseFloat(inv.price) || 0;
+  const taxAmount = basePrice * (taxRate / 100);
+  const totalPrice = basePrice + taxAmount;
+  
+  $('#pi-price').textContent     = fmt(totalPrice);
   $('#pi-note').textContent = state.settings.bizNote || 'شكراً لاختياركم — يرجى الاحتفاظ بالفاتورة.';
-  // QR اختياري — فعّل السطر التالي لو تريد QR:
+  
   const qr=$('#invQR'); qr.innerHTML='';
-  // new QRCode(qr, `${inv.no} | ${inv.name} | ${inv.generator} | ${inv.price}`);
-  // طباعة
   const box=$('#printInvoice'); box.style.display='block'; window.print(); box.style.display='none';
 }
 
 /* ========= لوحة التحكم ========= */
 function refreshStats(){
-  $('#statCustomers').textContent = state.customers.length;
-  $('#statInvoices').textContent  = state.invoices.length;
-  $('#statProfit').textContent    = state.invoices.reduce((a,b)=>a+(+b.price||0),0);
-  $('#statWarn').textContent      = state.customers.filter(c=>daysBetween(todayISO(),c.endDate)<=3).length;
+  const currentCustomers = state.customers.length;
+  const currentInvoices = state.invoices.length;
+  const currentProfit = state.invoices.reduce((a,b)=>a+(+b.price||0),0);
+  const currentExpenses = state.expenses.reduce((a,b)=>a+(+b.amount||0),0);
+  const currentNetProfit = currentProfit - currentExpenses;
+  
+  // حساب النسبة المئوية للتغير
+  const calcChange = (current, prev) => prev === 0 ? 100 : Math.round(((current - prev) / prev) * 100);
+  
+  $('#statCustomers').textContent = currentCustomers;
+  $('#statInvoices').textContent = currentInvoices;
+  $('#statProfit').textContent = fmt(currentProfit);
+  $('#statExpenses').textContent = fmt(currentExpenses);
+  $('#statNetProfit').textContent = fmt(currentNetProfit);
+  
+  $('#customersChange').textContent = `${calcChange(currentCustomers, state.stats.prevCustomers)}%`;
+  $('#invoicesChange').textContent = `${calcChange(currentInvoices, state.stats.prevInvoices)}%`;
+  $('#profitChange').textContent = `${calcChange(currentProfit, state.stats.prevProfit)}%`;
+  $('#expensesChange').textContent = `${calcChange(currentExpenses, state.stats.prevExpenses)}%`;
+  $('#netProfitChange').textContent = `${calcChange(currentNetProfit, state.stats.prevProfit - state.stats.prevExpenses)}%`;
+  
+  // تحديث الإحصائيات السابقة
+  state.stats.prevCustomers = currentCustomers;
+  state.stats.prevInvoices = currentInvoices;
+  state.stats.prevProfit = currentProfit;
+  state.stats.prevExpenses = currentExpenses;
+  persist();
+  
+  // تحديث أحدث الفواتير
+  const recentInvoices = state.invoices.slice(-5).reverse();
+  const recentTbody = $('#recentInvoices');
+  recentTbody.innerHTML = '';
+  recentInvoices.forEach((inv, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${inv.no || 'N/A'}</td>
+      <td>${inv.name}</td>
+      <td>${fmt(inv.price)}</td>
+      <td>${inv.endDate || todayISO()}</td>
+      <td><button class="cta" onclick="printInvoice(${state.invoices.indexOf(inv)})">طباعة</button></td>
+    `;
+    recentTbody.appendChild(tr);
+  });
+  
+  // تحديث الرسم البياني
+  updateChart();
 }
+
+function updateChart() {
+  const ctx = document.getElementById('monthlyChart').getContext('2d');
+  const currentMonth = new Date().getMonth() + 1;
+  const monthInvoices = state.invoices.filter(inv => {
+    const invMonth = new Date(inv.endDate).getMonth() + 1;
+    return invMonth === currentMonth;
+  });
+  const monthExpenses = state.expenses.filter(exp => {
+    const expMonth = new Date(exp.date).getMonth() + 1;
+    return expMonth === currentMonth;
+  });
+  
+  const income = monthInvoices.reduce((sum, inv) => sum + (parseFloat(inv.price) || 0), 0);
+  const expenses = monthExpenses.reduce((sum, exp) => sum + (parseFloat(exp.amount) || 0), 0);
+  const profit = income - expenses;
+  
+  if(window.monthlyChart) window.monthlyChart.destroy();
+  
+  window.monthlyChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['الإيرادات', 'المصاريف', 'الأرباح'],
+      datasets: [{
+        label: 'قيمة بالدينار',
+        data: [income, expenses, profit],
+        backgroundColor: ['#22c55e', '#ef4444', '#3b82f6'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: function(value) {
+              return value.toLocaleString('ar-IQ') + ' د.ع';
+            }
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          display: false
+        }
+      }
+    }
+  });
+}
+
+/* ========= إجراءات سريعة ========= */
+$('#quickInvoice').onclick=()=>{
+  if(state.customers.length === 0) {
+    alert('لا يوجد زبائن، أضف زبون أولاً');
+    showSection('customers');
+    return;
+  }
+  const lastCustomer = state.customers[state.customers.length - 1];
+  const tempIndex = state.invoices.push({...lastCustomer, no: invNo()}) - 1;
+  persist();
+  printInvoice(tempIndex);
+};
+
+$('#printLastInvoice').onclick=()=>{
+  if(state.invoices.length === 0) {
+    alert('لا توجد فواتير');
+    return;
+  }
+  printInvoice(state.invoices.length - 1);
+};
+
+document.querySelectorAll('.quick-action').forEach(action => {
+  action.onclick = () => showSection(action.dataset.sec);
+});
 
 /* ========= ربط التنقل ========= */
 document.querySelectorAll('.sidebar [data-sec]').forEach(b=>{
-  b.onclick=()=>showSection(b.dataset.sec);
+  b.onclick=()=>{ showSection(b.dataset.sec); $('#sidebar').style.display='none'; };
 });
 
 /* ========= تهيئة الواجهة ========= */
 function refreshAll(){
-  refreshStats(); loadSettingsUI(); renderPlans(); renderCustomers($('#searchBox').value?.trim()||''); renderInvoices();
+  refreshStats(); loadSettingsUI(); renderPlans(); 
+  renderCustomers($('#searchBox').value?.trim()||'', $('#filterStatus').value); 
+  renderInvoices($('#invoiceSearch').value?.trim()||'', $('#invoiceFilter').value);
+  renderExpenses($('#expenseFilterMonth').value, $('#expenseFilterCategory').value);
+  
+  // تعيين تاريخ اليوم لحقل تاريخ المصروف
+  $('#expenseDate').value = todayISO();
 }
 refreshAll();
 </script>
 </body>
 </html>
+
 
 
 
